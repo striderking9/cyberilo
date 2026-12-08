@@ -1,0 +1,25 @@
+{
+  "name": "cyberilo-auth",
+  "private": true,
+  "version": "1.0.0",
+  "main": "index.cjs",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "test:integration": "node test/rules.integration.cjs"
+  },
+  "dependencies": {
+    "firebase-admin": "14.5.1",
+    "firebase-functions": "7.4.0",
+    "nodemailer": "10.6.1",
+    "otpauth": "9.6.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.4.0",
+    "firebase-tools": "15.37.0"
+  }
+}
