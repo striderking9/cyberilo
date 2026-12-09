@@ -1,4 +1,4 @@
-// Paramètres publics du site. Ne jamais placer de clé privée dans ce fichier.
+/ Paramètres publics du site. Ne jamais placer de clé privée dans ce fichier.
 window.CYBER_CONFIG = {
   author: 'Oumar Bocoum',
   authorLinkedIn: 'https://www.linkedin.com/in/oumar-bocoum-10505114a/',
