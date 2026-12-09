@@ -12,3 +12,5 @@
 @media (min-width: 1160px) {
   .training-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.field-preview{border-inline-start:3px solid var(--accent);padding:1rem;margin:1rem 0;background:var(--soft);border-radius:6px}.field-preview h3{margin:0 0 .5rem}.field-preview details summary{cursor:pointer;font-weight:650}
