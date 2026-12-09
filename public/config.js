@@ -6,7 +6,7 @@ window.CYBER_CONFIG = {
   feedbackEnabled: true, // Publier les règles Firestore de cette version avant ouverture.
   firebase: {
     apiKey: "AIzaSyDm1OPyb61rfDIAx516HHNQ36EqmEEXr94",
-    authDomain: "auth.cyberilo.com",
+    authDomain: "https://cyber-reflexe-452a9.firebaseapp.com/__/auth/handler",
     projectId: "cyber-reflexe-452a9",
     appId: "1:740208456314:web:d2ede8182d14aef0afc1c3"
   }
