@@ -11,7 +11,7 @@ window.CyberPlatform=(()=>{
  function forUser(uid){let id=primary;try{id=localStorage.getItem('cyberilo-active-course:'+uid)||primary}catch{}return select(courses().some(c=>c.id===id)?id:primary,uid)}
  const progressKey=(uid,id=selected)=>'cyber-reflexes-v2:'+(uid||'guest')+(id===primary?'':':course:'+id);
  function paths(uid,id=selected){if(!uid||!validId(id))throw Error('Invalid storage scope');return{progress:id===primary?['progress',uid]:['progress',uid,'courses',id],feedback:id===primary?['feedback',uid]:['courseFeedback',id,'responses',uid],feedbackCollection:id===primary?['feedback']:['courseFeedback',id,'responses'],content:['content',id===primary?'catalog':id],draft:['contentDrafts',id===primary?'catalog':id],versions:id===primary?['contentVersions']:['contentHistory',id,'versions']}}
- const protectedRoute=path=>/^\/(espace|profil|formations|formation|resultats|historique|documents|diagnostic|revision|module|exercice|bilan|avis|admin)(\/|$)/.test(path);
+ const protectedRoute=path=>/^\/(espace|profil|notifications|formations|formation|resultats|historique|documents|diagnostic|revision|module|exercice|bilan|avis|admin)(\/|$)/.test(path);
  function access(path,{ready,signedIn,isAdmin,roleReady}){if(!protectedRoute(path))return'public';if(!ready)return'pending';if(!signedIn)return'login';if(path.startsWith('/admin'))return!roleReady?'pending':isAdmin?'allow':'forbidden';return'allow'}
  function validFeedback(v){return Number.isInteger(v.rating)&&v.rating>=1&&v.rating<=5&&['oui','partiellement','non'].includes(v.prepared)&&typeof v.comment==='string'&&v.comment.length<=1500}
  return{primary,get,courses,select,forUser,progressKey,paths,access,protectedRoute,validFeedback,validId,current:()=>selected};

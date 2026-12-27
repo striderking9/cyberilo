@@ -21,6 +21,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Verifier le JavaScript et le contenu
         run: node scripts/check.cjs
+      - name: Vérifier les notifications
+        run: node scripts/check-notifications.cjs && node --test scripts/test-notifications.cjs
       - name: Configurer Pages
         uses: actions/configure-pages@v5
       - name: Preparer les fichiers publics
@@ -30,3 +32,19 @@ jobs:
       - name: Publier
         id: deployment
         uses: actions/deploy-pages@v5
+
+  notifications:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Vérifier les modèles e-mail (aucun envoi)
+        env:
+          CYBERILO_SEND_EMAILS: dry-run
+        run: node scripts/send-notifications.cjs

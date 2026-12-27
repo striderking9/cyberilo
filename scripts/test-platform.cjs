@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const memory=new Map(),ctx={window:{COURSE_FR:[{time:1}],COURSE_EN:[{time:1}]},localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('public/platform.js','utf8'),ctx);const p=ctx.window.CyberPlatform;
-for(const path of ['/espace','/formations','/formation/securite-numerique','/module/0','/bilan','/avis','/profil','/documents','/admin/avis']){
+for(const path of ['/espace','/formations','/formation/securite-numerique','/module/0','/bilan','/avis','/profil','/notifications','/documents','/admin/avis']){
  assert.equal(p.access(path,{ready:false,signedIn:false}),'pending');
  assert.equal(p.access(path,{ready:true,signedIn:false}),'login');
 }

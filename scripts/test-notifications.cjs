@@ -1,0 +1,10 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const m=require('../public/notifications-model.js'),mail=require('./notification-mail.cjs');
+const event={id:'article-fixture',kind:'article',path:'insights/fixture/',publishedAt:'2026-12-27T00:00:00Z',title:{fr:'Alerte <test>',en:'News & tips'}};
+const p={...m.defaults(),email:true,emailSince:{toMillis:()=>Date.parse('2026-12-26T00:00:00Z')}};
+const now=Date.parse('2026-12-28T00:00:00Z'),start=Date.parse('2026-12-26T00:00:00Z');
+test('bilingual safe publication and duplicate validation',()=>{assert(m.validEvent(event));assert(!m.validEvent({...event,path:'https://evil.example/'}));assert(!m.validEvent({...event,title:{fr:'x'}}));assert.throws(()=>m.validate({baseline:{articles:[],courses:[]},events:[event,event]}));});
+test('explicit consent, category, date and activation gate',()=>{assert(m.eligible(event,p,start,now));assert(!m.eligible(event,{...p,email:false},start,now));assert(!m.eligible(event,{...p,articles:false},start,now));assert(!m.eligible(event,{...p,emailSince:{toMillis:()=>now}},start,now));assert(!m.eligible(event,p,now,now));assert(!m.eligible(event,p,start,start));assert(!m.eligible(event,p,NaN,now));});
+test('email links stay on Cyberilo, escaped title, both languages',()=>{const fr=mail.message(event,'fr'),en=mail.message(event,'en');assert(fr.html.includes('Alerte &lt;test&gt;'));assert(en.html.includes('News &amp; tips'));assert(fr.text.includes('https://cyberilo.com/#/notifications'));assert(en.subject.startsWith('New Insights article'));assert(!mail.liveAllowed({}));assert(!mail.liveAllowed({CYBERILO_SEND_EMAILS:'approved'}));});
+test('default opt-out, filters',()=>{assert.equal(m.defaults().email,false);assert.equal(m.visible([event],{...m.defaults(),articles:false}).length,0);});
