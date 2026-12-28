@@ -46,13 +46,36 @@
       language: language === 'en' ? 'en' : 'fr'
     };
   }
+  // Facebook can append its click ID to a campaign URL. Discard it locally,
+  // only on an otherwise approved Insights campaign. Do not let pageInfo
+  // accept an unsanitized URL: if history replacement fails, remain fail-closed.
+  function discardFacebookClickId(w) {
+    try {
+      const u=new URL(w.location.href);
+      if (u.origin!=='https://cyberilo.com'||!u.searchParams.has('fbclid')) return;
+      const path=u.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/');
+      if (!pathPattern.test(path)) return;
+      if (u.searchParams.getAll('utm_source').length!==1||
+          u.searchParams.get('utm_source')!=='facebook'||
+          u.searchParams.getAll('utm_medium').length!==1||
+          u.searchParams.get('utm_medium')!=='social'||
+          u.searchParams.getAll('utm_campaign').length!==1||
+          !/^insights_\d{3,6}$/.test(u.searchParams.get('utm_campaign'))) return;
+      u.searchParams.delete('fbclid');
+      if (!pageInfo(u.href,'','fr',false)) return;
+      w.history.replaceState(w.history.state,'',u.href);
+    } catch { /* A blocked history update leaves pageInfo rejecting the URL. */ }
+  }
   function mount(w) {
     if (!w || w.CyberiloAnalytics) return;
     const d=w.document, disable='ga-disable-'+ID;
+    // Before checking consent or inserting any Google script, sanitize the
+    // actual browser URL; cleaning only GA4's page_location is insufficient.
+    w[disable]=true;
+    discardFacebookClickId(w);
     let preference=null, loaded=false, lastPage='', panel, settings, title, description, accept, refuse, policy, linkText;
     try { preference=w.localStorage.getItem(KEY); } catch {}
     if (!['granted','denied'].includes(preference)) preference=null;
-    w[disable]=true;
     const lang=()=>d.documentElement.lang==='en'?'en':'fr';
     const info=()=>pageInfo(w.location.href,d.referrer,lang());
     const isInsights=()=>pathPattern.test(w.location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/'));
