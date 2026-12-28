@@ -9,5 +9,16 @@
       "proteger-son-telephone"
     ]
   },
-  "events": []
+  "events": [
+    {
+      "id": "article-veille-2026-w52",
+      "kind": "article",
+      "path": "insights/veille-2026-w52/",
+      "publishedAt": "2026-12-28T10:06:35Z",
+      "title": {
+        "fr": "Phishing, intelligence artificielle et vol de comptes : pourquoi la confiance numérique ne suffit plus",
+        "en": "Phishing, artificial intelligence and account theft: why digital trust is no longer enough"
+      }
+    }
+  ]
 }
