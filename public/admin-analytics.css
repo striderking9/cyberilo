@@ -1,0 +1,13 @@
+.cyber-analytics-toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.cyber-analytics-toolbar label,.cyber-analytics-form label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.cyber-analytics-toolbar select,.cyber-analytics-form input{font:inherit;min-width:0;max-width:100%;padding:9px 11px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.cyber-analytics-panel{margin-top:18px;overflow-x:auto}
+.cyber-analytics-charts,.cyber-analytics-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.cyber-analytics-chart{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;background:var(--paper)}
+.cyber-analytics-chart h3{margin:0;font-size:1rem}.cyber-analytics-chart strong{font-size:1.65rem}.cyber-analytics-chart p{margin:4px 0 8px}
+.cyber-analytics-bars{height:88px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line)}
+.cyber-analytics-bars span{flex:1;background:var(--accent);min-width:2px;border-radius:3px 3px 0 0}
+.cyber-analytics-bars .missing{background:transparent;border:1px dashed var(--muted)}
+.cyber-analytics-range{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
+.cyber-analytics-table{width:100%;border-collapse:collapse;min-width:330px}.cyber-analytics-table th,.cyber-analytics-table td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}
+.cyber-analytics-form{margin:16px 0}.cyber-analytics-form input:disabled{opacity:.5}

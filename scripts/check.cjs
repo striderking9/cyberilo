@@ -19,3 +19,5 @@ for(const f of ['public/index.html',...insightsFiles]){
   if(!/src="(?:\.\.\/|\.\/)+analytics\.js"/.test(code)||! /href="(?:\.\.\/|\.\/)+analytics\.css"/.test(code))throw new Error('Mesure d’audience ou consentement manquant : '+f);
 }
 cp.execFileSync(process.execPath,['--test','scripts/test-analytics.cjs'],{stdio:'inherit'});
+for (const f of ['public/admin-analytics-model.js','public/admin-analytics.js','functions/aggregate-analytics.cjs']) cp.execFileSync(process.execPath,['--check',f]);
+cp.execFileSync(process.execPath,['--test','scripts/test-admin-analytics.cjs'],{stdio:'inherit'});
