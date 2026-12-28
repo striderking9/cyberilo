@@ -16,7 +16,7 @@ console.log('JavaScript, huit modules, vingt-quatre questions et ressources loca
 const insightsFiles = ['public/insights/index.html', ...fs.readdirSync('public/insights',{withFileTypes:true}).filter(d=>d.isDirectory()&&/^veille-\d{4}-w\d{2}$/.test(d.name)).map(d=>'public/insights/'+d.name+'/index.html')];
 for(const f of ['public/index.html',...insightsFiles]){
   const code=fs.readFileSync(f,'utf8');
-  if(!/src="(?:\.\.\/|\.\/)+analytics\.js"/.test(code)||! /href="(?:\.\.\/|\.\/)+analytics\.css"/.test(code))throw new Error('Mesure d’audience ou consentement manquant : '+f);
+  if(!/src="(?:\.\.\/|\.\/)+analytics\.js(?:\?v=[a-f0-9]{7,40})?"/.test(code)||! /href="(?:\.\.\/|\.\/)+analytics\.css"/.test(code))throw new Error('Mesure d’audience ou consentement manquant : '+f);
 }
 cp.execFileSync(process.execPath,['--test','scripts/test-analytics.cjs'],{stdio:'inherit'});
 for (const f of ['public/admin-analytics-model.js','public/admin-analytics.js','functions/aggregate-analytics.cjs']) cp.execFileSync(process.execPath,['--check',f]);
