@@ -1,0 +1,9 @@
+.cyberilo-consent[hidden]{display:none!important}
+.cyberilo-consent{position:fixed;z-index:10000;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 24px));max-height:calc(100vh - 24px);overflow:auto;padding:20px;border:1px solid #acbcc7;border-radius:14px;background:var(--paper,var(--panel,#fff));color:var(--ink,var(--fg,#273c4a));box-shadow:0 10px 42px #0003;font:inherit;line-height:1.5}
+.cyberilo-consent h2{font:inherit;font-size:1.15rem;font-weight:700;margin:0 0 8px;color:inherit}
+.cyberilo-consent p{margin:0 0 10px;font-size:.92rem;color:inherit}
+.cyberilo-consent a{color:var(--accent,#2f5d7c);text-decoration:underline}
+.cyberilo-consent-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cyberilo-consent-actions button{flex:1;min-height:44px;border:1px solid #687e8f;border-radius:8px;background:transparent;color:inherit;font:inherit;font-weight:700;padding:8px 18px;cursor:pointer}
+.cyberilo-consent-settings{color:inherit;background:transparent;border:0;font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer;padding:8px}
+.cyberilo-consent button:focus-visible,.cyberilo-consent a:focus-visible,.cyberilo-consent-settings:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}

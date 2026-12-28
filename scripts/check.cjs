@@ -13,3 +13,9 @@ course.forEach((m,i)=>{
 const html=fs.readFileSync('public/index.html','utf8');
 for(const [,f] of html.matchAll(/(?:src|href)="\.\/([^"#]+)"/g))if(!fs.existsSync('public/'+f))throw new Error('Ressource manquante : '+f);
 console.log('JavaScript, huit modules, vingt-quatre questions et ressources locales : OK.');
+const insightsFiles = ['public/insights/index.html', ...fs.readdirSync('public/insights',{withFileTypes:true}).filter(d=>d.isDirectory()&&/^veille-\d{4}-w\d{2}$/.test(d.name)).map(d=>'public/insights/'+d.name+'/index.html')];
+for(const f of ['public/index.html',...insightsFiles]){
+  const code=fs.readFileSync(f,'utf8');
+  if(!/src="(?:\.\.\/|\.\/)+analytics\.js"/.test(code)||! /href="(?:\.\.\/|\.\/)+analytics\.css"/.test(code))throw new Error('Mesure d’audience ou consentement manquant : '+f);
+}
+cp.execFileSync(process.execPath,['--test','scripts/test-analytics.cjs'],{stdio:'inherit'});
